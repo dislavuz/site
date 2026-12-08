@@ -1,0 +1,22 @@
+DirectoryIndex index.html
+
+RewriteEngine On
+
+# Публикуем страницу из site/suv по короткому адресу /suv
+RewriteRule ^suv/?$ site/suv/index.html [L]
+RewriteRule ^suv/(.+)$ site/suv/$1 [L]
+
+# 1. Убираем index.html из адресной строки (редирект на /)
+RewriteCond %{THE_REQUEST} /index\.html [NC]
+RewriteRule ^(.*)index\.html$ /$1 [R=301,L]
+
+# 2. Внешний редирект: если кто-то введет адрес с .html, убираем его
+# Теперь правило работает и для подпапок (например, /kp/page.html -> /kp/page)
+RewriteCond %{THE_REQUEST} /(.+)\.html [NC]
+RewriteRule ^(.+)\.html$ /$1 [R=301,L]
+
+# 3. Внутреннее преобразование: превращаем "чистый" URL обратно в .html файл
+# Чтобы сервер понимал, какой файл открыть на самом деле
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.+)$ $1.html [L]

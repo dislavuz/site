@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark light">
+    <title>Система в двух этапах — DISLAV.UZ</title>
+    <meta name="description" content="Одна карточка — три кнопки — готовый канал и клиентский поиск.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="СИСТЕМА В ДВА ЭТАПА">
+    <meta property="og:description" content="Для тех, кто занят продажами, а не объявлениями.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-color: #050505;
+            --surface-color: #0a0a0a;
+            --surface-strong: #101010;
+            --border-color: #333333;
+            --text-main: #ffffff;
+            --text-muted: #888888;
+            --accent-primary: #1877f2;
+            --accent-secondary: #7b61ff;
+            --btn-text: #000000;
+            --font-display: 'Space Grotesk', system-ui, sans-serif;
+            --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
+            --spacing-unit: 20px;
+        }
+
+        [data-theme="light"] {
+            --bg-color: #ffffff;
+            --surface-color: #ffffff;
+            --surface-strong: #f3f6fb;
+            --border-color: #000000;
+            --text-main: #000000;
+            --text-muted: #555555;
+            --accent-primary: #1877f2;
+            --accent-secondary: #ff0055;
+            --btn-text: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            overflow-x: hidden;
+            background: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-display);
+            line-height: 1.5;
+            transition: background 0.4s ease, color 0.4s ease;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            color: inherit;
+            font: inherit;
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid var(--accent-primary);
+            outline-offset: 3px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-unit);
+            border-right: 1px solid var(--border-color);
+            border-left: 1px solid var(--border-color);
+        }
+
+        .mono {
+            font-family: var(--font-mono);
+            letter-spacing: -0.5px;
+            text-transform: uppercase;
+        }
+
+        .highlight {
+            color: var(--accent-primary);
+        }
+
+        .eyebrow {
+            margin-bottom: 20px;
+            color: var(--accent-primary);
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        header {
+            position: sticky;
+            z-index: 20;
+            top: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 22px 0;
+            border-bottom: 1px solid var(--border-color);
+            background: color-mix(in srgb, var(--bg-color) 92%, transparent);
+            backdrop-filter: blur(12px);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .logo::before {
+            display: block;
+            width: 12px;
+            height: 12px;
+            background: var(--accent-primary);
+            content: '';
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-link,
+        .theme-btn {
+            display: inline-flex;
+            height: 34px;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border-color);
+            background: transparent;
+            cursor: pointer;
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            line-height: 1;
+            text-transform: uppercase;
+            transition: 0.2s ease;
+        }
+
+        .header-link {
+            padding: 8px 16px;
+        }
+
+        .theme-btn {
+            width: 34px;
+            padding: 8px;
+            flex-shrink: 0;
+        }
+
+        .theme-btn img {
+            width: 16px;
+            height: 16px;
+            transition: filter 0.2s;
+            filter: brightness(0);
+        }
+
+        [data-theme="dark"] .theme-btn img {
+            filter: brightness(0) invert(1);
+        }
+
+        .header-link:hover {
+            border-color: var(--text-main);
+            background: var(--text-main);
+            color: var(--bg-color);
+        }
+
+        .hero {
+            position: relative;
+            min-height: 78vh;
+            padding: clamp(70px, 10vw, 140px) 0 70px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(260px, 0.36fr);
+            gap: 60px;
+            align-items: end;
+        }
+
+        .hero-grid > * {
+            min-width: 0;
+        }
+
+        h1 {
+            max-width: 1050px;
+            font-size: clamp(2.45rem, 6.6vw, 6rem);
+            font-weight: 700;
+            letter-spacing: -0.055em;
+            line-height: 0.96;
+            text-wrap: balance;
+        }
+
+        h1,
+        h2,
+        h3 {
+            overflow-wrap: normal;
+            word-break: normal;
+            hyphens: none;
+        }
+
+        .hero-desc {
+            max-width: 820px;
+            margin-top: 38px;
+            padding-left: 20px;
+            border-left: 2px solid var(--accent-primary);
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+            font-size: clamp(0.92rem, 1.7vw, 1.1rem);
+            line-height: 1.65;
+        }
+
+        .hero-desc strong {
+            color: var(--text-main);
+        }
+
+        .hero-side {
+            display: grid;
+            gap: 12px;
+            align-self: end;
+        }
+
+        .review-card {
+            border: 1px solid var(--border-color);
+            background: var(--surface-color);
+        }
+
+        .review-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border-color);
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+        }
+
+        .review-status {
+            color: var(--accent-primary);
+        }
+
+        .review-body {
+            display: grid;
+            gap: 6px;
+            padding: 18px 16px;
+        }
+
+        .review-body strong {
+            font-size: 0.95rem;
+            line-height: 1.3;
+        }
+
+        .review-body span {
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            line-height: 1.4;
+        }
+
+        .review-body .review-price {
+            color: var(--text-main);
+            font-size: 0.86rem;
+            font-weight: 700;
+        }
+
+        .review-actions {
+            border-top: 1px solid var(--border-color);
+        }
+
+        .review-action {
+            display: block;
+            padding: 11px 16px;
+            border-bottom: 1px solid var(--border-color);
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+        }
+
+        .review-action:last-child {
+            border-bottom: 0;
+        }
+
+        .review-action.is-primary {
+            background: color-mix(in srgb, var(--accent-primary) 8%, transparent);
+            color: var(--accent-primary);
+        }
+
+        .hero-path {
+            border: 1px solid var(--border-color);
+            background: var(--surface-color);
+        }
+
+        .hero-path span {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 18px 20px;
+            border-bottom: 1px solid var(--border-color);
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+        }
+
+        .hero-path span:last-child {
+            border-bottom: 0;
+        }
+
+        .hero-path b {
+            color: var(--accent-primary);
+            font-size: 1.1rem;
+        }
+
+        .content-section {
+            position: relative;
+            padding: clamp(64px, 8vw, 110px) 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .section-head {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(260px, 0.55fr);
+            gap: 50px;
+            align-items: end;
+            margin-bottom: 48px;
+        }
+
+        h2 {
+            max-width: 900px;
+            font-size: clamp(2rem, 5vw, 4.25rem);
+            font-weight: 700;
+            letter-spacing: -0.045em;
+            line-height: 1;
+            text-wrap: balance;
+        }
+
+        .section-intro,
+        .body-copy {
+            color: var(--text-muted);
+            font-size: clamp(1rem, 1.5vw, 1.12rem);
+            line-height: 1.7;
+        }
+
+        .section-intro strong,
+        .body-copy strong {
+            color: var(--text-main);
+        }
+
+        .section-number {
+            position: absolute;
+            top: 20px;
+            right: 0;
+            color: var(--border-color);
+            font-family: var(--font-mono);
+            font-size: clamp(3rem, 8vw, 7rem);
+            font-weight: 700;
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        .grid {
+            display: grid;
+            border-top: 1px solid var(--border-color);
+            border-left: 1px solid var(--border-color);
+        }
+
+        .grid-4 {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .card {
+            min-height: 220px;
+            padding: 26px;
+            border-right: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            background: var(--surface-color);
+        }
+
+        .card-number {
+            display: block;
+            margin-bottom: 34px;
+            color: var(--accent-primary);
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        .card h3 {
+            margin-bottom: 12px;
+            font-size: clamp(1.08rem, 1.8vw, 1.35rem);
+            line-height: 1.2;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.98rem;
+            line-height: 1.6;
+        }
+
+        .block-title {
+            margin: 46px 0 22px;
+            font-size: clamp(1.35rem, 2.6vw, 1.95rem);
+            font-weight: 700;
+            letter-spacing: -0.035em;
+            line-height: 1.15;
+        }
+
+        .section-note {
+            margin-top: 30px;
+            padding: 24px 28px;
+            border-left: 2px solid var(--accent-primary);
+            background: var(--surface-color);
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            line-height: 1.65;
+        }
+
+        .section-note strong {
+            color: var(--text-main);
+        }
+
+        .flow {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            border-top: 1px solid var(--border-color);
+            border-left: 1px solid var(--border-color);
+        }
+
+        .flow-4 {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+
+        .flow-step {
+            position: relative;
+            min-height: 210px;
+            padding: 26px 24px;
+            border-right: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .flow-step:not(:last-child)::after {
+            position: absolute;
+            z-index: 2;
+            top: 50%;
+            right: -14px;
+            display: grid;
+            width: 28px;
+            height: 28px;
+            place-items: center;
+            border: 1px solid var(--accent-primary);
+            border-radius: 50%;
+            background: var(--bg-color);
+            color: var(--accent-primary);
+            content: '→';
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            transform: translateY(-50%);
+        }
+
+        .flow-step h3 {
+            margin: 34px 0 10px;
+            font-size: 1rem;
+            line-height: 1.25;
+            text-transform: uppercase;
+        }
+
+        .flow-step p {
+            color: var(--text-muted);
+            font-size: 0.94rem;
+            line-height: 1.55;
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin-bottom: 0;
+        }
+
+        .metric {
+            display: flex;
+            min-height: 160px;
+            min-width: 0;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: flex-end;
+            gap: 16px;
+            padding: 24px;
+            border: 1px solid var(--border-color);
+            background: var(--surface-strong);
+        }
+
+        .metric strong {
+            color: var(--accent-primary);
+            font-family: var(--font-mono);
+            font-size: clamp(3.4rem, 8vw, 6.5rem);
+            line-height: 0.8;
+        }
+
+        .metric span {
+            max-width: none;
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            line-height: 1.45;
+            overflow-wrap: break-word;
+        }
+
+        .process-line {
+            margin-top: 30px;
+            padding: 22px 24px;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            font-family: var(--font-mono);
+            font-size: clamp(0.72rem, 1.8vw, 1rem);
+            font-weight: 700;
+            line-height: 1.7;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        .manager-box {
+            margin-top: 30px;
+            padding: 28px;
+            border: 1px solid var(--accent-primary);
+            background: color-mix(in srgb, var(--accent-primary) 8%, var(--surface-color));
+        }
+
+        .manager-box span {
+            display: block;
+            margin-bottom: 14px;
+            color: var(--accent-primary);
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .manager-box strong {
+            font-size: clamp(1.05rem, 2.3vw, 1.45rem);
+            line-height: 1.55;
+        }
+
+        .method-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 20px;
+        }
+
+        .method-column {
+            padding: 30px;
+            border: 1px solid var(--border-color);
+            background: var(--surface-color);
+        }
+
+        .method-column h3 {
+            margin-bottom: 26px;
+            color: var(--accent-primary);
+            font-family: var(--font-mono);
+            font-size: 0.86rem;
+            text-transform: uppercase;
+        }
+
+        .method-list {
+            list-style: none;
+        }
+
+        .method-list li {
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .method-list li:first-child {
+            padding-top: 0;
+        }
+
+        .method-list li:last-child {
+            padding-bottom: 0;
+            border-bottom: 0;
+        }
+
+        .method-list .index {
+            display: inline-block;
+            width: 42px;
+            color: var(--accent-primary);
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+        }
+
+        .client-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+            gap: 20px;
+            align-items: stretch;
+        }
+
+        .chat-mock {
+            border: 1px solid var(--border-color);
+            background: var(--surface-color);
+        }
+
+        .chat-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border-color);
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+        }
+
+        .chat-head span:first-child {
+            color: var(--accent-primary);
+            font-weight: 700;
+        }
+
+        .chat-status {
+            color: var(--text-muted);
+        }
+
+        .chat-item {
+            padding: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .chat-item:last-child {
+            border-bottom: 0;
+        }
+
+        .chat-item-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .chat-id {
+            color: var(--accent-primary);
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .chat-price {
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        .chat-specs {
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .chat-address {
+            margin-top: 4px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .chat-link {
+            display: inline-block;
+            margin-top: 14px;
+            padding: 8px 10px;
+            border: 1px solid var(--accent-primary);
+            color: var(--accent-primary);
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            text-transform: uppercase;
+        }
+
+        .cta-section {
+            padding: clamp(70px, 9vw, 120px) 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .cta-label {
+            margin-bottom: 20px;
+            color: var(--accent-primary);
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .cta-big {
+            font-size: clamp(1.7rem, 4vw, 3.5rem);
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            line-height: 1.1;
+        }
+
+        .cta-details {
+            margin-top: 26px;
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+            font-size: 0.94rem;
+            line-height: 1.7;
+        }
+
+        .site-footer-actions {
+            display: grid;
+            width: 100vw;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            margin: 0 0 0 calc(50% - 50vw);
+            padding: 0;
+            border-top: 1px solid var(--accent-primary);
+            border-bottom: 1px solid var(--accent-primary);
+            background: var(--bg-color);
+        }
+
+        .site-footer-action {
+            display: flex;
+            min-width: 0;
+            min-height: clamp(68px, 8vw, 96px);
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            padding: 18px 24px;
+            border: 0;
+            border-right: 1px solid var(--accent-primary);
+            border-radius: 0;
+            background: transparent;
+            color: var(--text-main);
+            font: 700 clamp(0.76rem, 1.2vw, 1rem) / 1 var(--font-mono);
+            letter-spacing: 0.1em;
+            text-align: center;
+            text-decoration: none;
+            text-transform: uppercase;
+            white-space: nowrap;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .site-footer-action:last-child {
+            border-right: 0;
+        }
+
+        .site-footer-action:hover,
+        .site-footer-action:focus-visible {
+            background: var(--accent-primary);
+            color: #ffffff;
+        }
+
+        .site-footer-action:focus-visible {
+            position: relative;
+            z-index: 1;
+            outline: 2px solid #ffffff;
+            outline-offset: -5px;
+        }
+
+        [data-theme="light"] .site-footer-action {
+            border-right-color: rgba(255, 255, 255, 0.55);
+            background: var(--accent-primary);
+            color: #ffffff;
+        }
+
+        [data-theme="light"] .site-footer-action:hover,
+        [data-theme="light"] .site-footer-action:focus-visible {
+            background: #0f62d6;
+        }
+
+        footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 22px 0;
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .back-top {
+            transition: color 0.2s ease;
+        }
+
+        .back-top:hover {
+            color: var(--accent-primary);
+        }
+
+        @media (min-width: 601px) {
+            #functions .section-head {
+                padding-top: 44px;
+            }
+        }
+
+        @media (max-width: 1100px) {
+            .grid-4 {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .flow {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            .flow-4 {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .flow-step::after {
+                display: none !important;
+            }
+        }
+
+        @media (max-width: 820px) {
+            .hero-grid,
+            .section-head,
+            .method-grid,
+            .client-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                min-height: auto;
+            }
+
+            .hero-side {
+                max-width: 520px;
+            }
+
+            .section-head {
+                gap: 20px;
+            }
+
+            .grid-3,
+            .flow {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            :root {
+                --spacing-unit: 14px;
+            }
+
+            header {
+                padding: 16px 0;
+            }
+
+            .header-link {
+                display: none;
+            }
+
+            .hero {
+                padding-top: 62px;
+            }
+
+            h1 {
+                max-width: 100%;
+                font-size: clamp(1.8rem, 8.6vw, 3.2rem);
+                line-height: 1;
+                text-wrap: wrap;
+                overflow-wrap: normal;
+                word-break: normal;
+                hyphens: none;
+            }
+
+            .hero-desc {
+                max-width: 100%;
+                margin-top: 28px;
+                padding-left: 14px;
+                font-size: 0.88rem;
+                overflow-wrap: anywhere;
+            }
+
+            .section-number {
+                top: 14px;
+                font-size: 3rem;
+            }
+
+            .grid-4,
+            .grid-3,
+            .grid-2,
+            .flow,
+            .flow-4,
+            .metrics {
+                grid-template-columns: 1fr;
+            }
+
+            .card,
+            .flow-step {
+                min-height: 0;
+            }
+
+            .metric {
+                min-height: 130px;
+            }
+
+            .chat-head,
+            .chat-item {
+                padding-right: 16px;
+                padding-left: 16px;
+            }
+
+            .site-footer-action {
+                min-height: 64px;
+                padding: 16px 12px;
+                font-size: 0.72rem;
+            }
+
+            footer {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container" id="top">
+    <header>
+        <a href="/" class="logo" aria-label="DISLAV.UZ — на главную страницу">DISLAV.UZ</a>
+        <div class="header-actions">
+            <a href="#functions" class="header-link">[ ФУНКЦИИ АГЕНТА ]</a>
+            <a href="https://dislav.uz" class="header-link" target="_blank" rel="noopener noreferrer">КОНТАКТЫ</a>
+            <button id="themeToggle" class="theme-btn" type="button" aria-label="Сменить тему" title="Сменить тему">
+                <img src="data:image/svg+xml,%3Csvg%20version%3D%221.1%22%20id%3D%22Capa_1%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20x%3D%220px%22%20y%3D%220px%22%20viewBox%3D%220%200%20512%20512%22%20style%3D%22enable-background%3Anew%200%200%20512%20512%3B%22%20xml%3Aspace%3D%22preserve%22%3E%20%3Cg%3E%20%3Cg%20id%3D%22_x37__5_%22%3E%20%3Cg%3E%20%3Cpath%20d%3D%22M64%2C240H16c-8.8%2C0-16%2C7.2-16%2C16s7.2%2C16%2C16%2C16h48c8.8%2C0%2C16-7.2%2C16-16S72.8%2C240%2C64%2C240z%20M256%2C80c8.8%2C0%2C16-7.2%2C16-16V16%20c0-8.8-7.2-16-16-16s-16%2C7.2-16%2C16v48C240%2C72.8%2C247.2%2C80%2C256%2C80z%20M409.9%2C124.5l33.6-33.6c6.2-6.2%2C6.2-16.2%2C0-22.4%20s-16.2-6.2-22.4%2C0l-33.6%2C33.6c-6.2%2C6.2-6.2%2C16.2%2C0%2C22.4C393.7%2C130.7%2C403.7%2C130.7%2C409.9%2C124.5z%20M118.6%2C371l-33.6%2C33.6%20c-6.2%2C6.2-6.2%2C16.2%2C0%2C22.4s16.2%2C6.2%2C22.4%2C0l33.6-33.6c6.2-6.2%2C6.2-16.2%2C0-22.4C134.8%2C364.8%2C124.8%2C364.8%2C118.6%2C371z%20M108.9%2C131.6%20c6.3%2C6.3%2C16.4%2C6.3%2C22.6%2C0c6.2-6.3%2C6.2-16.4%2C0-22.6L97.6%2C75c-6.3-6.3-16.4-6.3-22.6%2C0c-6.3%2C6.3-6.3%2C16.4%2C0%2C22.6L108.9%2C131.6z%20M256%2C432c-8.8%2C0-16%2C7.2-16%2C16v48c0%2C8.8%2C7.2%2C16%2C16%2C16s16-7.2%2C16-16v-48C272%2C439.2%2C264.8%2C432%2C256%2C432z%20M403.1%2C380.4%20c-6.3-6.3-16.4-6.3-22.6%2C0c-6.3%2C6.3-6.3%2C16.4%2C0%2C22.6l33.9%2C33.9c6.3%2C6.3%2C16.4%2C6.3%2C22.6%2C0c6.2-6.3%2C6.3-16.4%2C0-22.6L403.1%2C380.4z%20M496%2C240h-48c-8.8%2C0-16%2C7.2-16%2C16s7.2%2C16%2C16%2C16h48c8.8%2C0%2C16-7.2%2C16-16S504.8%2C240%2C496%2C240z%20M256%2C111.9%20c-79.6%2C0-144.1%2C64.5-144.1%2C144.1S176.4%2C400.1%2C256%2C400.1S400.1%2C335.6%2C400.1%2C256S335.6%2C111.9%2C256%2C111.9z%20M256%2C368%20c-61.8%2C0-112-50.1-112-112s50.1-112%2C112-112s112%2C50.1%2C112%2C112S317.8%2C368%2C256%2C368z%22%2F%3E%20%3C%2Fg%3E%20%3C%2Fg%3E%20%3C%2Fg%3E%20%3C%2Fsvg%3E" alt="">
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="eyebrow">// Коммерческое предложение</div>
+            <div class="hero-grid">
+                <div>
+                    <h1 id="hero-title">СИСТЕМА В ДВА ЭТАПА</h1>
+                    <p class="hero-desc">
+                        <strong>Одна карточка — три кнопки — готовый канал и клиентский поиск.</strong><br><br>
+                        Для тех, кто занят продажами, а не объявлениями.
+                    </p>
+                </div>
+                <div class="hero-side">
+                    <div class="review-card" aria-label="Пример карточки на проверке">
+                        <div class="review-top">
+                            <span>#YUNUSABAD_372</span>
+                            <span class="review-status">Новое</span>
+                        </div>
+                        <div class="review-body">
+                            <strong>3 комнаты · 78 м² · 4/9 этаж</strong>
+                            <span>Юнусабад, ул. Амира Темура</span>
+                            <span class="review-price">$850 / месяц</span>
+                        </div>
+                        <div class="review-actions">
+                            <span class="review-action is-primary">[+] Актуально</span>
+                            <span class="review-action">[-] Не наше</span>
+                            <span class="review-action">[~] Позже</span>
+                        </div>
+                    </div>
+                    <div class="hero-path" aria-label="Путь объекта">
+                        <span><b>01</b> Очередь объектов</span>
+                        <span><b>02</b> Одна карточка</span>
+                        <span><b>03</b> Канал + поиск</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section" id="functions">
+            <span class="section-number" aria-hidden="true">02</span>
+            <div class="section-head">
+                <div>
+                    <div class="eyebrow">// Коротко</div>
+                    <h2>Система берёт рутину на себя</h2>
+                </div>
+                <div class="metrics">
+                    <div class="metric"><strong>2</strong><span>этапа — от объявления до клиента</span></div>
+                    <div class="metric"><strong>3</strong><span>кнопки на одной карточке</span></div>
+                </div>
+            </div>
+
+            <div class="grid grid-4">
+                <article class="card">
+                    <span class="card-number">01</span>
+                    <h3>Очередь</h3>
+                    <p>Новые объекты сами попадают в папку «Ожидают проверки».</p>
+                </article>
+                <article class="card">
+                    <span class="card-number">02</span>
+                    <h3>Одна карточка</h3>
+                    <p>Сотрудник видит один объект и нажимает одну из трёх кнопок.</p>
+                </article>
+                <article class="card">
+                    <span class="card-number">03</span>
+                    <h3>Автопубликация</h3>
+                    <p>Одобренное автоматически уходит в ваш Telegram-канал.</p>
+                </article>
+                <article class="card">
+                    <span class="card-number">04</span>
+                    <h3>Поиск 24/7</h3>
+                    <p>Клиенты ищут квартиры в вашей базе через бота в любое время.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="content-section" id="stage-1">
+            <span class="section-number" aria-hidden="true">03</span>
+            <div class="section-head">
+                <div>
+                    <div class="eyebrow">// Этап 1</div>
+                    <h2>Новые объекты сами приходят к вам</h2>
+                </div>
+                <p class="section-intro">Система следит за новыми объявлениями на OLX.uz и складывает их в папку «Ожидают проверки». Сотрудник открывает карточки по одной и принимает решение одной кнопкой. Если нужно — звонит автору и подтверждает объект.</p>
+            </div>
+
+            <div class="flow flow-4">
+                <article class="flow-step">
+                    <span class="card-number">01</span>
+                    <h3>OLX.uz</h3>
+                    <p>Система следит за новыми объявлениями.</p>
+                </article>
+                <article class="flow-step">
+                    <span class="card-number">02</span>
+                    <h3>Очередь</h3>
+                    <p>Всё новое попадает в папку «Ожидают проверки».</p>
+                </article>
+                <article class="flow-step">
+                    <span class="card-number">03</span>
+                    <h3>Карточка</h3>
+                    <p>Один объект на экране — без ленты и десятков вкладок.</p>
+                </article>
+                <article class="flow-step">
+                    <span class="card-number">04</span>
+                    <h3>Решение</h3>
+                    <p>Сотрудник нажимает одну из трёх кнопок.</p>
+                </article>
+            </div>
+
+            <h3 class="block-title">Три кнопки — три решения</h3>
+            <div class="grid grid-3">
+                <article class="card">
+                    <span class="card-number">[ + ]</span>
+                    <h3>Актуально</h3>
+                    <p>Объявление уходит в ваш Telegram-канал. В публикации остаются только ваши контакты. Клиент видит объект и звонит вам.</p>
+                </article>
+                <article class="card">
+                    <span class="card-number">[ - ]</span>
+                    <h3>Не наше</h3>
+                    <p>Другой риелтор, не собственник, мусор. Объявление больше не появится.</p>
+                </article>
+                <article class="card">
+                    <span class="card-number">[ ~ ]</span>
+                    <h3>Позже</h3>
+                    <p>Вопрос не решён. Объявление ждёт в архиве и не теряется.</p>
+                </article>
+            </div>
+
+            <h3 class="block-title">Что это значит для вас</h3>
+            <div class="grid grid-3">
+                <article class="card">
+                    <span class="card-number">01</span>
+                    <h3>Только карточки</h3>
+                    <p>Вы не листаете десятки объявлений — смотрите только карточки.</p>
+                </article>
+                <article class="card">
+                    <span class="card-number">02</span>
+                    <h3>Готовые посты</h3>
+                    <p>Вы не верстаете посты — публикация происходит сама.</p>
+                </article>
+                <article class="card">
+                    <span class="card-number">03</span>
+                    <h3>Ничего не теряется</h3>
+                    <p>Вы не теряете объекты — всё, что отложено, остаётся в архиве.</p>
+                </article>
+                <article class="card">
+                    <span class="card-number">04</span>
+                    <h3>Без дублей</h3>
+                    <p>Вы не тратите время на дубли — система помнит, что уже было.</p>
+                </article>
+                <article class="card">
+                    <span class="card-number">05</span>
+                    <h3>Больше за подход</h3>
+                    <p>За один подход сотрудник обрабатывает больше свежих объявлений.</p>
+                </article>
+                <article class="card">
+                    <span class="card-number">06</span>
+                    <h3>Только решение</h3>
+                    <p>Вы принимаете решение, а не выполняете рутину.</p>
+                </article>
+            </div>
+
+            <h3 class="block-title">Было / стало</h3>
+            <div class="method-grid">
+                <div class="method-column">
+                    <h3>Было</h3>
+                    <ul class="method-list">
+                        <li><span class="index">01</span>Открыть OLX и листать ленту</li>
+                        <li><span class="index">02</span>Скопировать текст и фото</li>
+                        <li><span class="index">03</span>Проверить, не дубль ли это</li>
+                        <li><span class="index">04</span>Сверстать пост вручную</li>
+                        <li><span class="index">05</span>Проверять каждый объект вручную</li>
+                    </ul>
+                </div>
+                <div class="method-column">
+                    <h3>Стало</h3>
+                    <ul class="method-list">
+                        <li><span class="index">01</span>Открыть одну карточку в чате с ботом</li>
+                        <li><span class="index">02</span>Нажать «Опубликовать»</li>
+                        <li><span class="index">03</span>Система проверила сама</li>
+                        <li><span class="index">04</span>Пост готов</li>
+                        <li><span class="index">05</span>Сначала отсеять мусор, звонить только по перспективным</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section" id="stage-2">
+            <span class="section-number" aria-hidden="true">04</span>
+            <div class="section-head">
+                <div>
+                    <div class="eyebrow">// Этап 2</div>
+                    <h2>Клиент сам находит квартиру в вашей базе</h2>
+                </div>
+                <p class="section-intro">Клиент открывает бота, отвечает на четыре вопроса — район, комнаты, этаж, бюджет — и получает подходящие квартиры. Поиск идёт только по вашей базе.</p>
+            </div>
+
+            <div class="flow">
+                <article class="flow-step">
+                    <span class="card-number">01</span>
+                    <h3>Открыть бота</h3>
+                    <p>Клиент запускает бота в Telegram.</p>
+                </article>
+                <article class="flow-step">
+                    <span class="card-number">02</span>
+                    <h3>4 вопроса</h3>
+                    <p>Район → комнаты → этаж → бюджет.</p>
+                </article>
+                <article class="flow-step">
+                    <span class="card-number">03</span>
+                    <h3>Поиск</h3>
+                    <p>Бот ищет только в вашей базе.</p>
+                </article>
+                <article class="flow-step">
+                    <span class="card-number">04</span>
+                    <h3>До 20 квартир</h3>
+                    <p>Показывает подходящие варианты.</p>
+                </article>
+                <article class="flow-step">
+                    <span class="card-number">05</span>
+                    <h3>Контакт</h3>
+                    <p>Клиент открывает пост в канале и связывается с вами.</p>
+                </article>
+            </div>
+
+            <h3 class="block-title">Что видит клиент</h3>
+            <div class="client-grid">
+                <div class="chat-mock" aria-label="Пример ответа бота">
+                    <div class="chat-head">
+                        <span>@BOTINUZ</span>
+                        <span class="chat-status">Найдено: 3 квартиры</span>
+                    </div>
+                    <article class="chat-item">
+                        <div class="chat-item-top">
+                            <span class="chat-id">#YUNUSABAD_372</span>
+                            <span class="chat-price">$850 / месяц</span>
+                        </div>
+                        <div class="chat-specs">3 комнаты • 78 м² • 4/9 этаж</div>
+                        <div class="chat-address">Юнусабад, ул. Амира Темура</div>
+                        <span class="chat-link">[ Посмотреть в канале ]</span>
+                    </article>
+                    <article class="chat-item">
+                        <div class="chat-item-top">
+                            <span class="chat-id">#CHILANZAR_381</span>
+                            <span class="chat-price">$600 / месяц</span>
+                        </div>
+                        <div class="chat-specs">2 комнаты • 54 м² • 2/5 этаж</div>
+                        <div class="chat-address">Чиланзар, ул. Богишамол</div>
+                        <span class="chat-link">[ Посмотреть в канале ]</span>
+                    </article>
+                </div>
+                <div class="method-column">
+                    <h3>Что может клиент</h3>
+                    <ul class="method-list">
+                        <li><span class="index">01</span>Выбрать район, комнаты, этаж и бюджет.</li>
+                        <li><span class="index">02</span>Пропустить любой пункт, если параметр не важен.</li>
+                        <li><span class="index">03</span>Написать запрос текстом: «Мирабад, 2 комнаты, до 800$».</li>
+                        <li><span class="index">04</span>Искать в группе по упоминанию бота.</li>
+                        <li><span class="index">05</span>Получить доступные варианты, без звонка и ожидания.</li>
+                        <li><span class="index">06</span>Открыть фото и полное описание в канале.</li>
+                        <li><span class="index">07</span>Перейти к вам по контакту в публикации.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3 class="block-title">Поиск для клиента — не выходя из чата</h3>
+            <div class="flow">
+                <article class="flow-step">
+                    <span class="card-number">01</span>
+                    <h3>Личный чат</h3>
+                    <p>Риелтор общается с клиентом.</p>
+                </article>
+                <article class="flow-step">
+                    <span class="card-number">02</span>
+                    <h3>Запрос</h3>
+                    <p>@botinuz 2 этаж, от $600.</p>
+                </article>
+                <article class="flow-step">
+                    <span class="card-number">03</span>
+                    <h3>Варианты</h3>
+                    <p>Бот показывает варианты риелтору.</p>
+                </article>
+                <article class="flow-step">
+                    <span class="card-number">04</span>
+                    <h3>Карточка</h3>
+                    <p>Риелтор отправляет карточку клиенту.</p>
+                </article>
+                <article class="flow-step">
+                    <span class="card-number">05</span>
+                    <h3>Клиент</h3>
+                    <p>Клиент видит только карточку.</p>
+                </article>
+            </div>
+
+            <p class="section-note"><strong>Клиент видит только готовую карточку.</strong> Запрос и перебор вариантов остаются скрытыми.</p>
+
+            <h3 class="block-title">Что это даёт вам</h3>
+            <div class="grid grid-3">
+                <article class="card">
+                    <span class="card-number">01</span>
+                    <h3>Без лишних вопросов</h3>
+                    <p>Клиент не отвлекает вас вопросом «а что есть?».</p>
+                </article>
+                <article class="card">
+                    <span class="card-number">02</span>
+                    <h3>Самостоятельный выбор</h3>
+                    <p>Клиент сам смотрит вашу базу и выбирает объект.</p>
+                </article>
+                <article class="card">
+                    <span class="card-number">03</span>
+                    <h3>Подбор в чате</h3>
+                    <p>Вы подбираете квартиру для клиента, не выходя из личного чата.</p>
+                </article>
+                <article class="card">
+                    <span class="card-number">04</span>
+                    <h3>База 24/7</h3>
+                    <p>Ваша база работает в режиме 24/7.</p>
+                </article>
+                <article class="card">
+                    <span class="card-number">05</span>
+                    <h3>Без одинаковых подборок</h3>
+                    <p>Вы не тратите время на повторяющиеся подборки.</p>
+                </article>
+                <article class="card">
+                    <span class="card-number">06</span>
+                    <h3>Тёплый контакт</h3>
+                    <p>Клиент выходит на связь после просмотра конкретного объекта.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="content-section" id="limits">
+            <span class="section-number" aria-hidden="true">05</span>
+            <div class="section-head">
+                <div>
+                    <div class="eyebrow">// Границы системы</div>
+                    <h2>Что система НЕ делает</h2>
+                </div>
+                <p class="section-intro">Система ускоряет рутину, но не подменяет ваши решения и финальные договорённости.</p>
+            </div>
+
+            <div class="grid grid-4">
+                <article class="card">
+                    <span class="card-number">01</span>
+                    <h3>Не звонит автору</h3>
+                    <p>Сотрудник сам проверяет объект.</p>
+                </article>
+                <article class="card">
+                    <span class="card-number">02</span>
+                    <h3>Не публикует без решения</h3>
+                    <p>Сначала кнопка «Опубликовать».</p>
+                </article>
+                <article class="card">
+                    <span class="card-number">03</span>
+                    <h3>Не заменяет проверку</h3>
+                    <p>Система только ускоряет рутину.</p>
+                </article>
+                <article class="card">
+                    <span class="card-number">04</span>
+                    <h3>Не обещает бронь</h3>
+                    <p>Финальные условия обсуждаете вы.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="cta-section" id="result">
+            <div class="cta-content">
+                <div class="cta-label">// Итог</div>
+                <div class="cta-big">Вы занимаетесь клиентами.<br>Система занимается объявлениями.</div>
+                <p class="cta-details">Поток новых объектов + готовый канал + поиск для клиентов 24/7</p>
+            </div>
+        </section>
+    </main>
+
+    <div class="site-footer-actions" aria-label="Контакты">
+        <a class="site-footer-action" href="tel:+998901148465">Позвонить</a>
+        <a class="site-footer-action" href="https://telegram.me/alexbotuz" target="_blank" rel="noopener noreferrer">Написать</a>
+    </div>
+
+    <footer>
+        <span>DISLAV.UZ // ИИ-агент в SMM отдел</span>
+        <a class="back-top" href="#top">↑ В начало</a>
+    </footer>
+</div>
+
+<script>
+    const html = document.documentElement;
+    const saved = localStorage.getItem('theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    html.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
+
+    const toggle = document.getElementById('themeToggle');
+    if (toggle) {
+        const img = toggle.querySelector('img');
+        const icons = {
+            sun: 'data:image/svg+xml,%3Csvg%20version%3D%221.1%22%20id%3D%22Capa_1%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20x%3D%220px%22%20y%3D%220px%22%20viewBox%3D%220%200%20512%20512%22%20style%3D%22enable-background%3Anew%200%200%20512%20512%3B%22%20xml%3Aspace%3D%22preserve%22%3E%20%3Cg%3E%20%3Cg%20id%3D%22_x37__5_%22%3E%20%3Cg%3E%20%3Cpath%20d%3D%22M64%2C240H16c-8.8%2C0-16%2C7.2-16%2C16s7.2%2C16%2C16%2C16h48c8.8%2C0%2C16-7.2%2C16-16S72.8%2C240%2C64%2C240z%20M256%2C80c8.8%2C0%2C16-7.2%2C16-16V16%20c0-8.8-7.2-16-16-16s-16%2C7.2-16%2C16v48C240%2C72.8%2C247.2%2C80%2C256%2C80z%20M409.9%2C124.5l33.6-33.6c6.2-6.2%2C6.2-16.2%2C0-22.4%20s-16.2-6.2-22.4%2C0l-33.6%2C33.6c-6.2%2C6.2-6.2%2C16.2%2C0%2C22.4C393.7%2C130.7%2C403.7%2C130.7%2C409.9%2C124.5z%20M118.6%2C371l-33.6%2C33.6%20c-6.2%2C6.2-6.2%2C16.2%2C0%2C22.4s16.2%2C6.2%2C22.4%2C0l33.6-33.6c6.2-6.2%2C6.2-16.2%2C0-22.4C134.8%2C364.8%2C124.8%2C364.8%2C118.6%2C371z%20M108.9%2C131.6%20c6.3%2C6.3%2C16.4%2C6.3%2C22.6%2C0c6.2-6.3%2C6.2-16.4%2C0-22.6L97.6%2C75c-6.3-6.3-16.4-6.3-22.6%2C0c-6.3%2C6.3-6.3%2C16.4%2C0%2C22.6L108.9%2C131.6z%20M256%2C432c-8.8%2C0-16%2C7.2-16%2C16v48c0%2C8.8%2C7.2%2C16%2C16%2C16s16-7.2%2C16-16v-48C272%2C439.2%2C264.8%2C432%2C256%2C432z%20M403.1%2C380.4%20c-6.3-6.3-16.4-6.3-22.6%2C0c-6.3%2C6.3-6.3%2C16.4%2C0%2C22.6l33.9%2C33.9c6.3%2C6.3%2C16.4%2C6.3%2C22.6%2C0c6.2-6.3%2C6.3-16.4%2C0-22.6L403.1%2C380.4z%20M496%2C240h-48c-8.8%2C0-16%2C7.2-16%2C16s7.2%2C16%2C16%2C16h48c8.8%2C0%2C16-7.2%2C16-16S504.8%2C240%2C496%2C240z%20M256%2C111.9%20c-79.6%2C0-144.1%2C64.5-144.1%2C144.1S176.4%2C400.1%2C256%2C400.1S400.1%2C335.6%2C400.1%2C256S335.6%2C111.9%2C256%2C111.9z%20M256%2C368%20c-61.8%2C0-112-50.1-112-112s50.1-112%2C112-112s112%2C50.1%2C112%2C112S317.8%2C368%2C256%2C368z%22%2F%3E%20%3C%2Fg%3E%20%3C%2Fg%3E%20%3C%2Fg%3E%20%3C%2Fsvg%3E',
+            ring: 'data:image/svg+xml,%3Csvg%20version%3D%221.1%22%20id%3D%22Capa_1%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20x%3D%220px%22%20y%3D%220px%22%20viewBox%3D%220%200%20512%20512%22%20style%3D%22enable-background%3Anew%200%200%20512%20512%3B%22%20xml%3Aspace%3D%22preserve%22%3E%20%3Cpath%20d%3D%22M256%2C111.9c-79.6%2C0-144.1%2C64.5-144.1%2C144.1S176.4%2C400.1%2C256%2C400.1S400.1%2C335.6%2C400.1%2C256S335.6%2C111.9%2C256%2C111.9z%20M256%2C368%20c-61.8%2C0-112-50.1-112-112s50.1-112%2C112-112s112%2C50.1%2C112%2C112S317.8%2C368%2C256%2C368z%22%2F%3E%20%3C%2Fsvg%3E'
+        };
+        const setIcon = (theme) => {
+            img.src = theme === 'dark' ? icons.ring : icons.sun;
+        };
+        setIcon(html.getAttribute('data-theme'));
+        toggle.addEventListener('click', () => {
+            const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
+            setIcon(next);
+        });
+    }
+</script>
+</body>
+</html>

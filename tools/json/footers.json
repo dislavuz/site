@@ -1,0 +1,36 @@
+{
+    "main": {
+        "items": [
+            {
+                "href": "tel:+998901148465",
+                "icon": "tools/icons/phone.svg",
+                "alt": "Phone"
+            },
+            {
+                "href": "https://telegram.me/alexbotuz",
+                "icon": "tools/icons/telegram.svg",
+                "alt": "Telegram"
+            }
+        ]
+    },
+    "sub": {
+        "items": [
+            {
+                "href": "index.html",
+                "icon": "tools/icons/back_clean.svg",
+                "alt": "Back",
+                "id": "back-btn"
+            },
+            {
+                "href": "tel:+998901148465",
+                "icon": "tools/icons/phone.svg",
+                "alt": "Phone"
+            },
+            {
+                "href": "https://telegram.me/alexbotuz",
+                "icon": "tools/icons/telegram.svg",
+                "alt": "Telegram"
+            }
+        ]
+    }
+}

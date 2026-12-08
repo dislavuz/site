@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark light">
+    <title>ИИ-агент для туристической компании — DISLAV.UZ</title>
+    <meta name="description" content="Контент, коммуникация и продажи в единой системе для туристической компании.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="ИИ-АГЕНТ ДЛЯ ТУРИСТИЧЕСКОЙ КОМПАНИИ">
+    <meta property="og:description" content="Соцсети, которые помогают туристу выбрать — и приводят его к покупке.">
+    <meta property="og:image" content="https://dislav.uz/tools/for_meta_tags/tourism.webp">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-color: #050505;
+            --surface-color: #0a0a0a;
+            --surface-strong: #101010;
+            --border-color: #333333;
+            --text-main: #ffffff;
+            --text-muted: #888888;
+            --accent-primary: #1877f2;
+            --accent-secondary: #7b61ff;
+            --btn-text: #000000;
+            --font-display: 'Space Grotesk', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            --spacing-unit: 20px;
+        }
+
+        [data-theme="light"] {
+            --bg-color: #ffffff;
+            --surface-color: #ffffff;
+            --surface-strong: #f3f6fb;
+            --border-color: #000000;
+            --text-main: #000000;
+            --text-muted: #555555;
+            --accent-primary: #1877f2;
+            --accent-secondary: #ff0055;
+            --btn-text: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            overflow-x: hidden;
+            background: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-display);
+            line-height: 1.5;
+            transition: background 0.4s ease, color 0.4s ease;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            color: inherit;
+            font: inherit;
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid var(--accent-primary);
+            outline-offset: 3px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-unit);
+            border-right: 1px solid var(--border-color);
+            border-left: 1px solid var(--border-color);
+        }
+
+        .mono {
+            font-family: var(--font-mono);
+            letter-spacing: -0.5px;
+            text-transform: uppercase;
+        }
+
+        .highlight {
+            color: var(--accent-primary);
+        }
+
+        .eyebrow {
+            margin-bottom: 20px;
+            color: var(--accent-primary);
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        header {
+            position: sticky;
+            z-index: 20;
+            top: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 22px 0;
+            border-bottom: 1px solid var(--border-color);
+            background: color-mix(in srgb, var(--bg-color) 92%, transparent);
+            backdrop-filter: blur(12px);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .logo::before {
+            display: block;
+            width: 12px;
+            height: 12px;
+            background: var(--accent-primary);
+            content: '';
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-link,
+        .theme-btn {
+            display: inline-flex;
+            height: 34px;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border-color);
+            background: transparent;
+            cursor: pointer;
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            line-height: 1;
+            text-transform: uppercase;
+            transition: 0.2s ease;
+        }
+
+        .header-link {
+            padding: 8px 16px;
+        }
+
+        .theme-btn {
+            width: 34px;
+            padding: 8px;
+            flex-shrink: 0;
+        }
+
+        .theme-btn img {
+            width: 16px;
+            height: 16px;
+            transition: filter 0.2s;
+            filter: brightness(0);
+        }
+
+        [data-theme="dark"] .theme-btn img {
+            filter: brightness(0) invert(1);
+        }
+
+        .header-link:hover {
+            border-color: var(--text-main);
+            background: var(--text-main);
+            color: var(--bg-color);
+        }
+
+        .hero {
+            position: relative;
+            min-height: 78vh;
+            padding: clamp(70px, 10vw, 140px) 0 70px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(260px, 0.36fr);
+            gap: 60px;
+            align-items: end;
+        }
+
+        .hero-grid > * {
+            min-width: 0;
+        }
+
+        h1 {
+            max-width: 1050px;
+            font-size: clamp(2.45rem, 6.6vw, 6rem);
+            font-weight: 700;
+            letter-spacing: -0.055em;
+            line-height: 0.96;
+            text-wrap: balance;
+        }
+
+        h1,
+        h2,
+        h3 {
+            overflow-wrap: normal;
+            word-break: normal;
+            hyphens: none;
+        }
+
+        .hero-desc {
+            max-width: 820px;
+            margin-top: 38px;
+            padding-left: 20px;
+            border-left: 2px solid var(--accent-primary);
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+            font-size: clamp(0.92rem, 1.7vw, 1.1rem);
+            line-height: 1.65;
+        }
+
+        .hero-desc strong {
+            color: var(--text-main);
+        }
+
+        .hero-side {
+            display: grid;
+            gap: 12px;
+            align-self: end;
+        }
+
+        .hero-preview {
+            display: block;
+            width: 100%;
+            aspect-ratio: 1.91 / 1;
+            object-fit: cover;
+            border: 1px solid var(--border-color);
+            background: var(--surface-color);
+        }
+
+        .hero-path {
+            border: 1px solid var(--border-color);
+            background: var(--surface-color);
+        }
+
+        .hero-path span {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 18px 20px;
+            border-bottom: 1px solid var(--border-color);
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+        }
+
+        .hero-path span:last-child {
+            border-bottom: 0;
+        }
+
+        .hero-path b {
+            color: var(--accent-primary);
+            font-size: 1.1rem;
+        }
+
+        .content-section {
+            position: relative;
+            padding: clamp(64px, 8vw, 110px) 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .section-head {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(260px, 0.55fr);
+            gap: 50px;
+            align-items: end;
+            margin-bottom: 48px;
+        }
+
+        h2 {
+            max-width: 900px;
+            font-size: clamp(2rem, 5vw, 4.25rem);
+            font-weight: 700;
+            letter-spacing: -0.045em;
+            line-height: 1;
+            text-wrap: balance;
+        }
+
+        .section-intro,
+        .body-copy {
+            color: var(--text-muted);
+            font-size: clamp(1rem, 1.5vw, 1.12rem);
+            line-height: 1.7;
+        }
+
+        .section-intro strong,
+        .body-copy strong {
+            color: var(--text-main);
+        }
+
+        .section-number {
+            position: absolute;
+            top: 20px;
+            right: 0;
+            color: var(--border-color);
+            font-family: var(--font-mono);
+            font-size: clamp(3rem, 8vw, 7rem);
+            font-weight: 700;
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        .problem-lead {
+            display: grid;
+            grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .problem-lead > * {
+            padding: 30px;
+            border: 1px solid var(--border-color);
+        }
+
+        .problem-lead blockquote {
+            color: var(--text-main);
+            font-size: clamp(1.45rem, 3vw, 2.4rem);
+            font-weight: 700;
+            letter-spacing: -0.035em;
+            line-height: 1.15;
+        }
+
+        .problem-question {
+            display: flex;
+            align-items: center;
+            background: var(--surface-color);
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+            font-size: 0.98rem;
+            line-height: 1.65;
+        }
+
+        .grid {
+            display: grid;
+            border-top: 1px solid var(--border-color);
+            border-left: 1px solid var(--border-color);
+        }
+
+        .grid-4 {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .card {
+            min-height: 220px;
+            padding: 26px;
+            border-right: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            background: var(--surface-color);
+        }
+
+        .card-number {
+            display: block;
+            margin-bottom: 34px;
+            color: var(--accent-primary);
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        .card h3 {
+            margin-bottom: 12px;
+            font-size: clamp(1.08rem, 1.8vw, 1.35rem);
+            line-height: 1.2;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.98rem;
+            line-height: 1.6;
+        }
+
+        .section-note {
+            margin-top: 30px;
+            padding: 24px 28px;
+            border-left: 2px solid var(--accent-primary);
+            background: var(--surface-color);
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            line-height: 1.65;
+        }
+
+        .section-note strong {
+            color: var(--text-main);
+        }
+
+        .flow {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            border-top: 1px solid var(--border-color);
+            border-left: 1px solid var(--border-color);
+        }
+
+        .flow-4 {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+
+        .flow-step {
+            position: relative;
+            min-height: 210px;
+            padding: 26px 24px;
+            border-right: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .flow-step:not(:last-child)::after {
+            position: absolute;
+            z-index: 2;
+            top: 50%;
+            right: -14px;
+            display: grid;
+            width: 28px;
+            height: 28px;
+            place-items: center;
+            border: 1px solid var(--accent-primary);
+            border-radius: 50%;
+            background: var(--bg-color);
+            color: var(--accent-primary);
+            content: '→';
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            transform: translateY(-50%);
+        }
+
+        .flow-step h3 {
+            margin: 34px 0 10px;
+            font-size: 1rem;
+            line-height: 1.25;
+            text-transform: uppercase;
+        }
+
+        .flow-step p {
+            color: var(--text-muted);
+            font-size: 0.94rem;
+            line-height: 1.55;
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .metric {
+            display: flex;
+            min-height: 160px;
+            min-width: 0;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: flex-end;
+            gap: 16px;
+            padding: 24px;
+            border: 1px solid var(--border-color);
+            background: var(--surface-strong);
+        }
+
+        .metric strong {
+            color: var(--accent-primary);
+            font-family: var(--font-mono);
+            font-size: clamp(3.4rem, 8vw, 6.5rem);
+            line-height: 0.8;
+        }
+
+        .metric span {
+            max-width: none;
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            line-height: 1.45;
+            overflow-wrap: break-word;
+        }
+
+        #trends .section-head {
+            grid-template-columns: minmax(0, 1fr) minmax(380px, 0.65fr);
+        }
+
+        .process-line {
+            margin-top: 30px;
+            padding: 22px 24px;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            font-family: var(--font-mono);
+            font-size: clamp(0.72rem, 1.8vw, 1rem);
+            font-weight: 700;
+            line-height: 1.7;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+            margin-top: 38px;
+        }
+
+        .image-card {
+            position: relative;
+            overflow: hidden;
+            min-height: 540px;
+            border: 1px solid var(--border-color);
+            background: var(--surface-color);
+        }
+
+        .image-card img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .image-card:hover img {
+            transform: scale(1.025);
+        }
+
+        .catalog-callout {
+            display: grid;
+            grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .catalog-callout strong,
+        .catalog-callout p {
+            padding: 28px;
+            border: 1px solid var(--border-color);
+        }
+
+        .catalog-callout strong {
+            font-size: clamp(1.3rem, 3vw, 2.25rem);
+            line-height: 1.2;
+        }
+
+        .catalog-callout p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        .channel-flow {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            margin-bottom: 30px;
+            border-top: 1px solid var(--border-color);
+            border-left: 1px solid var(--border-color);
+        }
+
+        .channel {
+            position: relative;
+            padding: 30px;
+            border-right: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .channel:not(:last-child)::after {
+            position: absolute;
+            top: 30px;
+            right: -9px;
+            color: var(--accent-primary);
+            content: '→';
+            font-family: var(--font-mono);
+        }
+
+        .channel h3 {
+            margin-bottom: 28px;
+            color: var(--accent-primary);
+            font-family: var(--font-mono);
+            font-size: 0.84rem;
+            text-transform: uppercase;
+        }
+
+        .channel p {
+            font-size: clamp(1.15rem, 2vw, 1.6rem);
+            font-weight: 700;
+        }
+
+        .manager-box {
+            margin-top: 30px;
+            padding: 28px;
+            border: 1px solid var(--accent-primary);
+            background: color-mix(in srgb, var(--accent-primary) 8%, var(--surface-color));
+        }
+
+        .manager-box span {
+            display: block;
+            margin-bottom: 14px;
+            color: var(--accent-primary);
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .manager-box strong {
+            font-size: clamp(1.05rem, 2.3vw, 1.45rem);
+            line-height: 1.55;
+        }
+
+        .method-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 20px;
+        }
+
+        .method-column {
+            padding: 30px;
+            border: 1px solid var(--border-color);
+            background: var(--surface-color);
+        }
+
+        .method-column h3 {
+            margin-bottom: 26px;
+            color: var(--accent-primary);
+            font-family: var(--font-mono);
+            font-size: 0.86rem;
+            text-transform: uppercase;
+        }
+
+        .method-list {
+            list-style: none;
+        }
+
+        .method-list li {
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .method-list li:first-child {
+            padding-top: 0;
+        }
+
+        .method-list li:last-child {
+            padding-bottom: 0;
+            border-bottom: 0;
+        }
+
+        .method-list .index {
+            display: inline-block;
+            width: 42px;
+            color: var(--accent-primary);
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+        }
+
+        .audit-grid {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            border-top: 1px solid var(--border-color);
+            border-left: 1px solid var(--border-color);
+        }
+
+        .audit-step {
+            min-height: 185px;
+            padding: 22px 18px;
+            border-right: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .audit-step span {
+            display: block;
+            margin-bottom: 30px;
+            color: var(--accent-primary);
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        .audit-step h3 {
+            margin-bottom: 10px;
+            font-size: 1rem;
+            line-height: 1.25;
+        }
+
+        .audit-step p {
+            color: var(--text-muted);
+            font-size: 0.86rem;
+            line-height: 1.5;
+        }
+
+        .cta-section {
+            padding: clamp(70px, 9vw, 120px) 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .cta-label {
+            margin-bottom: 20px;
+            color: var(--accent-primary);
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .cta-big {
+            font-size: clamp(1.7rem, 4vw, 3.5rem);
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            line-height: 1.1;
+        }
+
+        .cta-details {
+            margin-top: 26px;
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+            font-size: 0.94rem;
+            line-height: 1.7;
+        }
+
+        .cta-next-step {
+            max-width: 650px;
+            margin: 28px 0 0;
+            color: var(--text-main);
+            font-family: var(--font-mono);
+            font-size: clamp(0.95rem, 1.4vw, 1.1rem);
+            line-height: 1.55;
+        }
+
+        footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 22px 0;
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .back-top {
+            transition: color 0.2s ease;
+        }
+
+        .back-top:hover {
+            color: var(--accent-primary);
+        }
+
+        @media (max-width: 1100px) {
+            .grid-4,
+            .audit-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .flow {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            .flow-4 {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .flow-step::after {
+                display: none !important;
+            }
+
+            .image-card {
+                min-height: 440px;
+            }
+        }
+
+        @media (max-width: 820px) {
+            .hero-grid,
+            .section-head,
+            #trends .section-head,
+            .problem-lead,
+            .catalog-callout,
+            .method-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                min-height: auto;
+            }
+
+            .hero-side {
+                max-width: 520px;
+            }
+
+            .section-head {
+                gap: 20px;
+            }
+
+            .grid-3,
+            .flow,
+            .image-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .image-card:last-child {
+                grid-column: 1 / -1;
+                min-height: 560px;
+            }
+
+            .channel-flow {
+                grid-template-columns: 1fr;
+            }
+
+            .channel::after {
+                display: none;
+            }
+        }
+
+        @media (max-width: 600px) {
+            :root {
+                --spacing-unit: 14px;
+            }
+
+            header {
+                padding: 16px 0;
+            }
+
+            .header-link {
+                display: none;
+            }
+
+            .hero {
+                padding-top: 62px;
+            }
+
+            h1 {
+                max-width: 100%;
+                font-size: clamp(1.8rem, 8.6vw, 3.2rem);
+                line-height: 1;
+                text-wrap: wrap;
+                overflow-wrap: normal;
+                word-break: normal;
+                hyphens: none;
+            }
+
+            .hero-desc {
+                max-width: 100%;
+                margin-top: 28px;
+                padding-left: 14px;
+                font-size: 0.88rem;
+                overflow-wrap: anywhere;
+            }
+
+            .section-number {
+                top: 14px;
+                font-size: 3rem;
+            }
+
+            .grid-4,
+            .grid-3,
+            .grid-2,
+            .flow,
+            .flow-4,
+            .metrics,
+            .image-grid,
+            .audit-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card,
+            .flow-step,
+            .audit-step {
+                min-height: 0;
+            }
+
+            .image-card,
+            .image-card:last-child {
+                grid-column: auto;
+                min-height: 580px;
+            }
+
+            .metric {
+                min-height: 130px;
+            }
+
+            footer {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container" id="top">
+    <header>
+        <a href="/" class="logo" aria-label="DISLAV.UZ — на главную страницу">DISLAV.UZ</a>
+        <div class="header-actions">
+            <a href="#functions" class="header-link">[ ФУНКЦИИ АГЕНТА ]</a>
+            <a href="https://dislav.uz" class="header-link" target="_blank" rel="noopener noreferrer">КОНТАКТЫ</a>
+            <button id="themeToggle" class="theme-btn" type="button" aria-label="Сменить тему" title="Сменить тему">
+                <img src="../tools/icons/header_icons/dark_theme.svg" alt="">
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="eyebrow">// Коммерческое предложение</div>
+            <div class="hero-grid">
+                <div>
+                    <h1 id="hero-title">ИИ-АГЕНТ ДЛЯ ТУРИСТИЧЕСКОЙ КОМПАНИИ</h1>
+                    <p class="hero-desc">
+                        <strong>Контент, коммуникация и продажи в единой системе.</strong><br><br>
+                        Соцсети, которые помогают туристу выбрать — и приводят его к покупке.
+                    </p>
+                </div>
+                <div class="hero-side">
+                    <img class="hero-preview" src="../tools/img/cover_tourism.webp" alt="ИИ-агент для туристической компании" fetchpriority="high">
+                    <div class="hero-path" aria-label="Путь клиента">
+                        <span><b>01</b> Привлечение</span>
+                        <span><b>02</b> Удержание</span>
+                        <span><b>03</b> Продажа</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section" id="problem">
+            <span class="section-number" aria-hidden="true">02</span>
+            <div class="section-head">
+                <div>
+                    <div class="eyebrow">// Проблема рынка</div>
+                    <h2>Клиенту трудно найти главное</h2>
+                </div>
+                <p class="section-intro">Когда ответы приходится собирать по частям, интерес остывает ещё до разговора с менеджером.</p>
+            </div>
+
+            <div class="problem-lead">
+                <blockquote>Туристу нужен не ещё один ролик. Ему нужен быстрый путь к решению.</blockquote>
+                <p class="problem-question">Куда поехать? Сколько это стоит? Какие документы нужны? Кому можно доверить организацию поездки?</p>
+            </div>
+
+            <div class="grid grid-4">
+                <article class="card">
+                    <span class="card-number">01</span>
+                    <h3>Информация спрятана</h3>
+                    <p>Полезные ответы остаются в Highlights и старых публикациях.</p>
+                </article>
+                <article class="card">
+                    <span class="card-number">02</span>
+                    <h3>Предложения теряются</h3>
+                    <p>Актуальные туры быстро уходят вниз по ленте.</p>
+                </article>
+                <article class="card">
+                    <span class="card-number">03</span>
+                    <h3>Вопросы повторяются</h3>
+                    <p>Комментарии и Direct забирают время команды.</p>
+                </article>
+                <article class="card">
+                    <span class="card-number">04</span>
+                    <h3>Ответ приходит поздно</h3>
+                    <p>Пока клиент ждёт, он продолжает поиск у конкурентов.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="content-section" id="model">
+            <span class="section-number" aria-hidden="true">03</span>
+            <div class="section-head">
+                <div>
+                    <div class="eyebrow">// Новая модель SMM</div>
+                    <h2>Соцсети должны вести клиента к покупке</h2>
+                </div>
+                <p class="section-intro">Агент берёт на себя повторяющиеся операции. Сотрудник управляет стратегией, сервисом и закрытием продаж.</p>
+            </div>
+
+            <div class="flow">
+                <article class="flow-step">
+                    <span class="card-number">01</span>
+                    <h3>Привлечь</h3>
+                    <p>Контент из реального спроса</p>
+                </article>
+                <article class="flow-step">
+                    <span class="card-number">02</span>
+                    <h3>Вовлечь</h3>
+                    <p>Понятная подача</p>
+                </article>
+                <article class="flow-step">
+                    <span class="card-number">03</span>
+                    <h3>Помочь выбрать</h3>
+                    <p>Ответы и рекомендации</p>
+                </article>
+                <article class="flow-step">
+                    <span class="card-number">04</span>
+                    <h3>Уточнить</h3>
+                    <p>Даты, бюджет, предпочтения</p>
+                </article>
+                <article class="flow-step">
+                    <span class="card-number">05</span>
+                    <h3>Передать</h3>
+                    <p>Готовая заявка менеджеру</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="content-section" id="trends">
+            <span class="section-number" aria-hidden="true">04</span>
+            <div class="section-head">
+                <div>
+                    <div class="eyebrow">// Google Trends</div>
+                    <h2>Каждые три дня — контент из реального спроса</h2>
+                </div>
+                <div class="metrics">
+                    <div class="metric"><strong>3</strong><span>дня между проверками спроса</span></div>
+                    <div class="metric"><strong>5</strong><span>приоритетных запросов в работу</span></div>
+                </div>
+            </div>
+
+            <div class="flow">
+                <article class="flow-step">
+                    <span class="card-number">01</span>
+                    <h3>Спрос</h3>
+                    <p>Анализ туристических запросов с учётом региона и сезона.</p>
+                </article>
+                <article class="flow-step">
+                    <span class="card-number">02</span>
+                    <h3>Отбор</h3>
+                    <p>Пять тем, релевантных аудитории и услугам компании.</p>
+                </article>
+                <article class="flow-step">
+                    <span class="card-number">03</span>
+                    <h3>Проверка</h3>
+                    <p>Свежая информация по каждой выбранной теме.</p>
+                </article>
+                <article class="flow-step">
+                    <span class="card-number">04</span>
+                    <h3>Производство</h3>
+                    <p>Текст, заголовок, Reels или карусель, визуальная идея.</p>
+                </article>
+                <article class="flow-step">
+                    <span class="card-number">05</span>
+                    <h3>Публикация</h3>
+                    <p>Категория обложки, CTA, согласование и контент-план.</p>
+                </article>
+            </div>
+            <div class="process-line">Спрос → Тема → Материал → Публикация → Анализ</div>
+        </section>
+
+        <section class="content-section" id="navigation">
+            <span class="section-number" aria-hidden="true">05</span>
+            <div class="section-head">
+                <div>
+                    <div class="eyebrow">// Навигация по контенту</div>
+                    <h2>Профиль становится туристическим меню</h2>
+                </div>
+                <p class="section-intro">Каждая публикация получает понятную категорию на обложке.</p>
+            </div>
+
+            <p class="body-copy">Пользователь мгновенно понимает, где искать отели, достопримечательности, трансфер и другие актуальные услуги. Трендовый формат сохраняется — но начинает работать на навигацию и продажи.</p>
+
+            <div class="image-grid" aria-label="Примеры категорий обложек">
+                <figure class="image-card">
+                    <img src="../tools/img/hotel.webp" alt="Обложка категории «Гостиницы»" loading="lazy">
+                </figure>
+                <figure class="image-card">
+                    <img src="../tools/img/wow.webp" alt="Обложка категории «Достопримечательности»" loading="lazy">
+                </figure>
+                <figure class="image-card">
+                    <img src="../tools/img/taxi.webp" alt="Обложка категории «Трансфер»" loading="lazy">
+                </figure>
+            </div>
+
+            <div class="catalog-callout">
+                <strong>Не поток похожих роликов, а удобный каталог для туриста.</strong>
+                <p>Единая система категорий масштабируется на все направления и услуги компании.</p>
+            </div>
+        </section>
+
+        <section class="content-section" id="attention">
+            <span class="section-number" aria-hidden="true">06</span>
+            <div class="section-head">
+                <div>
+                    <div class="eyebrow">// Удержание внимания</div>
+                    <h2>Диалог продолжается там, где возник вопрос</h2>
+                </div>
+            </div>
+
+            <div class="channel-flow">
+                <article class="channel">
+                    <h3>Комментарии</h3>
+                    <p>Заинтересовать</p>
+                </article>
+                <article class="channel">
+                    <h3>Direct</h3>
+                    <p>Уточнить запрос</p>
+                </article>
+                <article class="channel">
+                    <h3>Мессенджеры</h3>
+                    <p>Продолжить выбор</p>
+                </article>
+            </div>
+
+            <div class="grid grid-4">
+                <article class="card"><span class="card-number">01</span><p>Отвечает на типовые вопросы по утверждённой базе.</p></article>
+                <article class="card"><span class="card-number">02</span><p>Переводит интерес из комментариев в личный диалог.</p></article>
+                <article class="card"><span class="card-number">03</span><p>Уточняет направление, даты, бюджет и состав поездки.</p></article>
+                <article class="card"><span class="card-number">04</span><p>Напоминает о незавершённом обращении.</p></article>
+            </div>
+
+            <p class="section-note"><strong>Контроль остаётся у команды.</strong> Сложные и чувствительные вопросы передаются сотруднику. Цены, наличие и условия используются только из актуальной базы компании.</p>
+        </section>
+
+        <section class="content-section" id="sales">
+            <span class="section-number" aria-hidden="true">07</span>
+            <div class="section-head">
+                <div>
+                    <div class="eyebrow">// Поддержка продаж</div>
+                    <h2>Интерес превращается в подготовленную заявку</h2>
+                </div>
+                <p class="section-intro">Финальное подтверждение стоимости, наличия и условий остаётся за ответственным сотрудником или подключёнными актуальными данными.</p>
+            </div>
+
+            <div class="flow flow-4">
+                <article class="flow-step"><span class="card-number">01</span><h3>Запрос</h3><p>Цель поездки</p></article>
+                <article class="flow-step"><span class="card-number">02</span><h3>Уточнение</h3><p>Даты, бюджет, состав</p></article>
+                <article class="flow-step"><span class="card-number">03</span><h3>Решение</h3><p>Релевантные услуги</p></article>
+                <article class="flow-step"><span class="card-number">04</span><h3>Заявка</h3><p>Контакт и история диалога</p></article>
+            </div>
+
+            <div class="manager-box">
+                <span>Менеджер получает</span>
+                <strong>Даты + бюджет + состав поездки + предпочтения + история диалога</strong>
+            </div>
+        </section>
+
+        <section class="content-section" id="functions">
+            <span class="section-number" aria-hidden="true">08</span>
+            <div class="section-head">
+                <div>
+                    <div class="eyebrow">// Функции агента</div>
+                    <h2>Одна система объединяет SMM и продажи</h2>
+                </div>
+                <p class="section-intro">Команда определяет стратегию и принимает решения. Агент ускоряет подготовку, поддерживает системность и выполняет рутинные задачи по установленным правилам.</p>
+            </div>
+
+            <div class="grid grid-3">
+                <article class="card"><span class="card-number">01</span><h3>Контент</h3><p>Тексты, идеи, изображения и сценарии в стилистике бренда.</p></article>
+                <article class="card"><span class="card-number">02</span><h3>Планирование</h3><p>Контент-план и распределение по датам и площадкам.</p></article>
+                <article class="card"><span class="card-number">03</span><h3>Адаптация</h3><p>Материалы для Instagram, Telegram, TikTok и YouTube.</p></article>
+                <article class="card"><span class="card-number">04</span><h3>Комьюнити</h3><p>Ответы, модерация и анализ реакции аудитории.</p></article>
+                <article class="card"><span class="card-number">05</span><h3>Мониторинг</h3><p>Поисковые тренды Google Trends и Яндекс Метрика.</p></article>
+                <article class="card"><span class="card-number">06</span><h3>Аналитика</h3><p>Охват, вовлечённость, обращения и регулярные отчёты.</p></article>
+            </div>
+        </section>
+
+        <section class="content-section" id="methodology">
+            <span class="section-number" aria-hidden="true">09</span>
+            <div class="section-head">
+                <div>
+                    <div class="eyebrow">// Маркетинговая методология</div>
+                    <h2>Проверенные методы становятся рабочими правилами</h2>
+                </div>
+                <p class="section-intro">Прикладная система маркетинга, коммуникации и консультативных продаж.</p>
+            </div>
+
+            <div class="method-grid">
+                <div class="method-column">
+                    <h3>Основа</h3>
+                    <ul class="method-list">
+                        <li>Филип Котлер — позиционирование</li>
+                        <li>Дэвид Огилви — рекламное сообщение</li>
+                        <li>Роберт Чалдини — убеждение</li>
+                        <li>Нил Рэкхем — SPIN Selling</li>
+                        <li>Дональд Миллер — StoryBrand</li>
+                        <li>Маркус Шеридан — They Ask, You Answer</li>
+                    </ul>
+                </div>
+                <div class="method-column">
+                    <h3>В работе агента</h3>
+                    <ul class="method-list">
+                        <li><span class="index">01</span>Какие темы выбирать</li>
+                        <li><span class="index">02</span>Как строить публикации</li>
+                        <li><span class="index">03</span>Какие вопросы задавать</li>
+                        <li><span class="index">04</span>Когда передавать клиента менеджеру</li>
+                    </ul>
+                </div>
+            </div>
+
+            <p class="section-note">Методология адаптируется под услуги, аудиторию, тон общения и правила конкретной туристической компании.</p>
+        </section>
+
+        <section class="content-section" id="next-step">
+            <span class="section-number" aria-hidden="true">10</span>
+            <div class="section-head">
+                <div>
+                    <div class="eyebrow">// Следующий шаг</div>
+                    <h2>Внедрение начинается с аудита</h2>
+                </div>
+            </div>
+
+            <div class="audit-grid">
+                <article class="audit-step"><span>01</span><h3>Аудит</h3><p>Услуги, аудитория, каналы</p></article>
+                <article class="audit-step"><span>02</span><h3>База знаний</h3><p>Предложения, цены, правила</p></article>
+                <article class="audit-step"><span>03</span><h3>Контент</h3><p>Категории и обложки</p></article>
+                <article class="audit-step"><span>04</span><h3>Диалоги</h3><p>Ответы и квалификация</p></article>
+                <article class="audit-step"><span>05</span><h3>Интеграция</h3><p>Соцсети и мессенджеры</p></article>
+                <article class="audit-step"><span>06</span><h3>Тестирование</h3><p>Проверка командой</p></article>
+                <article class="audit-step"><span>07</span><h3>Запуск</h3><p>Анализ и улучшение</p></article>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <div class="cta-content">
+                <div class="cta-label">// Первый шаг</div>
+                <div class="cta-big">Аудит соцсетей и демонстрационный прототип</div>
+                <p class="cta-details">Система рубрик • примеры обложек • 3 сценария публикаций • диалог от первого вопроса до подготовленной заявки</p>
+                <p class="section-note">Цифровой помощник, который помогает найти информацию, поддерживает интерес и сопровождает клиента до менеджера.</p>
+                <p class="cta-next-step">Следующим шагом предлагаю определить первые задачи для вашего ИИ-агента.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <span>DISLAV.UZ // ИИ-агент для туристической компании</span>
+        <a class="back-top" href="#top">↑ В начало</a>
+    </footer>
+</div>
+
+<script>
+    const html = document.documentElement;
+    const saved = localStorage.getItem('theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    html.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
+
+    const toggle = document.getElementById('themeToggle');
+    if (toggle) {
+        const img = toggle.querySelector('img');
+        const setIcon = (theme) => {
+            img.src = theme === 'dark'
+                ? '../tools/icons/header_icons/light_theme.svg'
+                : '../tools/icons/header_icons/dark_theme.svg';
+        };
+        setIcon(html.getAttribute('data-theme'));
+        toggle.addEventListener('click', () => {
+            const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
+            setIcon(next);
+        });
+    }
+</script>
+<script src="../tools/js/site-footer.js"></script>
+</body>
+</html>
